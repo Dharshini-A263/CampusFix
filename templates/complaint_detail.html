@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Complaint #{{ complaint.id }} · CampusFix{% endblock %}
+{% block content %}
+<section class="panel"><div class="eyebrow">COMPLAINT #{{ complaint.id }}</div><h1>{{ complaint.title }}</h1><p class="muted">{{ complaint.category }} · {{ complaint.location }} · Submitted {{ complaint.created_at }}</p><p>{{ complaint.description }}</p>
+<p><strong>Reported by:</strong> {{ complaint.reporter_name }} · <strong>Department:</strong> {{ complaint.department_name }} · <strong>Priority:</strong> {{ complaint.priority }}</p>
+<p><strong>Status:</strong> <span class="status {{ complaint.status|lower|replace(' ','-') }}">{{ complaint.status }}</span></p>
+{% if complaint.photo_filename %}<img class="evidence" src="{{ url_for('complaint_photo', complaint_id=complaint.id) }}" alt="Complaint attachment">{% endif %}
+<h2>Activity history</h2><ul class="timeline">{% for u in updates %}<li><strong>{{ u.status }}</strong> · {{ u.full_name }} · {{ u.created_at }}{% if u.note %}<p>{{ u.note }}</p>{% endif %}</li>{% else %}<li>No updates yet.</li>{% endfor %}</ul>
+<a class="btn btn-outline" href="{{ url_for('home') }}">Back to dashboard</a></section>
+{% endblock %}

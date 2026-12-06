@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard · CampusFix{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">SYSTEM ADMINISTRATION</div><h1>Admin dashboard</h1><p class="muted">Monitor the campus issue management system.</p></div><a class="btn btn-primary" href="{{ url_for('manage_users') }}">＋ Manage accounts</a></div>
+<div class="stats"><div class="stat"><span>Total complaints</span><strong>{{ totals }}</strong></div><div class="stat"><span>Registered users</span><strong>{{ users }}</strong></div><div class="stat"><span>Departments</span><strong>{{ departments }}</strong></div><div class="stat"><span>Resolved</span><strong>{{ counts['Resolved'] }}</strong></div></div>
+<section class="panel"><h2>All campus complaints</h2>
+{% if complaints %}<div class="table-wrap"><table><thead><tr><th>ID / Issue</th><th>Reporter</th><th>Department</th><th>Location</th><th>Status / Update</th></tr></thead><tbody>
+{% for c in complaints %}<tr><td><a href="{{ url_for('complaint_detail', complaint_id=c.id) }}">#{{ c.id }} · {{ c.title }}</a></td><td>{{ c.reporter_name }}</td><td>{{ c.department_name }}</td><td>{{ c.location }}</td><td><form method="post" action="{{ url_for('update_complaint', complaint_id=c.id) }}" class="update-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="status">{% for s in ['Pending','In Progress','Resolved'] %}<option {% if c.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><input name="note" placeholder="Admin note"><button class="btn btn-small btn-primary">Save</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No complaints have been submitted yet.</p>{% endif %}
+</section>
+{% endblock %}

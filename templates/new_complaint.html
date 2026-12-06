@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}New complaint · CampusFix{% endblock %}
+{% block content %}
+<section class="form-card"><div class="eyebrow">REPORT AN ISSUE</div><h1>Submit a complaint</h1><p class="muted">Choose the category carefully. CampusFix routes it to the matching department.</p>
+<form method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Complaint title</label><input name="title" required maxlength="120" placeholder="e.g. Fan not working in Room 204">
+<label>Description</label><textarea name="description" rows="5" required placeholder="Explain the issue clearly..."></textarea>
+<label>Category / Department</label><select name="category" required>{% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select>
+<label>Exact location</label><input name="location" required placeholder="e.g. Block A, Room 204">
+<label>Priority</label><select name="priority"><option>Normal</option><option>Low</option><option>High</option></select>
+<label>Photo (optional, max 5 MB)</label><input type="file" name="photo" accept=".png,.jpg,.jpeg,.gif,.webp">
+<button class="btn btn-primary" type="submit">Submit complaint</button> <a class="btn btn-outline" href="{{ url_for('user_dashboard') }}">Cancel</a>
+</form></section>
+{% endblock %}

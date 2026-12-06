@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login · CampusFix{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="eyebrow">WELCOME BACK</div><h1>Sign in to CampusFix</h1>
+  <p class="muted">Use your personal account. Your role determines your dashboard.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username</label><input name="username" required autocomplete="username">
+    <label>Password</label><input type="password" name="password" required autocomplete="current-password">
+    <button class="btn btn-primary full" type="submit">Login</button>
+  </form>
+  <p class="center muted">New student or faculty member? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section>
+{% endblock %}

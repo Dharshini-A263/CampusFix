@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register · CampusFix{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="eyebrow">CREATE ACCOUNT</div><h1>Student / Faculty registration</h1>
+  <p class="muted">Department and admin accounts are created only by the administrator.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full name</label><input name="full_name" required maxlength="100">
+    <label>Username</label><input name="username" required minlength="3" maxlength="40">
+    <label>Password (minimum 8 characters)</label><input type="password" name="password" required minlength="8">
+    <label>Account type</label>
+    <select name="role" required><option value="student">Student</option><option value="faculty">Faculty / Staff</option></select>
+    <button class="btn btn-primary full" type="submit">Create account</button>
+  </form>
+  <p class="center muted">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</section>
+{% endblock %}

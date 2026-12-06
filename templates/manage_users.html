@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Manage accounts · CampusFix{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">ADMIN TOOLS</div><h1>Manage accounts</h1><p class="muted">Create department employee and additional admin accounts.</p></div></div>
+<section class="form-card"><h2>Create an account</h2><form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="form-grid"><div><label>Full name</label><input name="full_name" required></div><div><label>Username</label><input name="username" required minlength="3"></div><div><label>Temporary password (min 8 characters)</label><input name="password" type="password" required minlength="8"></div><div><label>Role</label><select name="role" id="role" required><option value="department">Department employee</option><option value="admin">Administrator</option></select></div><div><label>Department (for department employee)</label><select name="department"><option value="">Select department</option>{% for d in departments %}<option value="{{ d.code }}">{{ d.name }}</option>{% endfor %}</select></div></div>
+<button class="btn btn-primary" type="submit">Create account</button></form></section>
+<section class="panel"><h2>Existing accounts</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Department</th><th>Account</th><th></th></tr></thead><tbody>
+{% for u in users %}<tr><td>{{ u.full_name }}</td><td>{{ u.username }}</td><td>{{ role_names[u.role] }}</td><td>{{ u.department_name or '—' }}</td><td>{{ 'Active' if u.active else 'Disabled' }}</td><td>{% if u.id != logged_user.id %}<form method="post" action="{{ url_for('toggle_user', user_id=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-small btn-outline">{{ 'Disable' if u.active else 'Enable' }}</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard · CampusFix{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">PERSONAL PORTAL</div><h1>Hello, {{ logged_user.full_name }}</h1><p class="muted">Submit issues and follow their progress.</p></div><a class="btn btn-primary" href="{{ url_for('new_complaint') }}">＋ New complaint</a></div>
+<div class="stats">
+  <div class="stat"><span>Total complaints</span><strong>{{ complaints|length }}</strong></div>
+  <div class="stat"><span>Pending</span><strong>{{ counts['Pending'] }}</strong></div>
+  <div class="stat"><span>In progress</span><strong>{{ counts['In Progress'] }}</strong></div>
+  <div class="stat"><span>Resolved</span><strong>{{ counts['Resolved'] }}</strong></div>
+</div>
+<section class="panel"><h2>My complaints</h2>
+{% if complaints %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Issue</th><th>Department</th><th>Location</th><th>Status</th><th></th></tr></thead><tbody>
+{% for c in complaints %}<tr><td>#{{ c.id }}</td><td>{{ c.title }}</td><td>{{ c.department_name }}</td><td>{{ c.location }}</td><td><span class="status {{ c.status|lower|replace(' ','-') }}">{{ c.status }}</span></td><td><a href="{{ url_for('complaint_detail', complaint_id=c.id) }}">View</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">You haven't submitted any complaints yet.</p>{% endif %}
+</section>
+{% endblock %}
